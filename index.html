@@ -37,9 +37,9 @@
       padding: 6px 12px;
     }
     #message {
-      margin-top: 10px;
+      margin-top: 30px;
       font-style: italic;
-      color: #555;
+      color: #e42929;
     }
     h3 {
       margin-top: 30px;
@@ -73,19 +73,20 @@ footer {
   <button type="submit">Update Book details</button>
 </form>
 
+<div id="message"></div>
+
 <h2>Delete a Book (by Title)</h2>
 <form id="delete-form">
   <input type="text" id="delete-title" placeholder="Enter book title to be deleted" required />
   <button type="submit">Delete Book</button>
 </form>
 
-<div id="message"></div>
-
 <h3>Reset</h3>
 <button id="reset-button">Reset to Default Books</button>
 
-<script id="defaultBooks" type="application/json">
-    [
+<script id="defaultBooks" type="application/json"> 
+
+  [
   {
     "title": "Le Petit Prince", "author": "Antoine de Saint-Exupéry", "year": 1943, "genre": "Fiction"
   },
@@ -96,7 +97,7 @@ footer {
     "title": "L'Étranger", "author": "Albert Camus", "year": 1942, "genre": "Existentialism"
   },
   {
-    "title": "D’Lëtzebuerger Geschicht", "author": "Paul Margue", "year": 1980, "genre": "History"
+    "title": "D'Lëtzebuerger Geschicht", "author": "Paul Margue", "year": 1980, "genre": "History"
   },
   {
     "title": "Lëtzebuergesch Grammatik", "author": "Jean Ensch", "year": 2005, "genre": "Linguistics"
@@ -152,15 +153,19 @@ footer {
     e.preventDefault();
     const title = document.getElementById("update-title").value.trim();
     const author = document.getElementById("update-author").value.trim();
-    const year = parseInt(document.getElementById("update-year").value, 10);
     const genre = document.getElementById("update-genre").value.trim();
     const messageBox = document.getElementById("message");
+    const yearInput = document.getElementById("update-year").value.trim();
+    const year = parseInt(yearInput, 10);
 
+    if (isNaN(year) || year <= 0) {
+     messageBox.textContent = "Year must be a positive number.";
+      return;
+}
     if (!title || !author || isNaN(year) || !genre) {
       messageBox.textContent = "Please fill in all fields correctly.";
       return;
     }
-
     const book = books.find(b => b.title.toLowerCase() === title.toLowerCase());
     if (book) {
       book.author = author;
@@ -198,14 +203,15 @@ footer {
 
   renderTableFromJSON(books, "table-container");
 
-document.getElementById("reset-button").addEventListener("click", function () {
-  localStorage.removeItem("books");
-  location.reload();
+  document.getElementById("reset-button").addEventListener("click", function () {
+    localStorage.removeItem("books");
+    location.reload();
 });
 </script>
+
 <footer>
-          <p>&copy; 2025 Igor's Book Manager. All rights reserved.</p>
-          <p>Contact me at <a href="mailto:info@igorsbookmanager.free">info@igorsbookmanager.free</a></p>
+     <p>&copy; 2025 Igor's Book Manager. All rights reserved.</p>
+     <p>Contact me at <a href="mailto:info@igorsbookmanager.free">info@igorsbookmanager.free</a></p>
 
 </footer>
 
